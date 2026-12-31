@@ -12,7 +12,6 @@ function buildUpiIntentUri({ upiId, payeeName, amountInr, orderCode, note }) {
   const params = new URLSearchParams({
     pa: upiId,
     pn: payeeName,
-    tr: orderCode,
     tn: note || `Order ${orderCode}`,
     am: Number(amountInr).toFixed(2),
     cu: 'INR',

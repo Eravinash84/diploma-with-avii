@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "cap:sync": "vite build && npx cap sync android",
+    "cap:sync": "vite build && node scripts/configure-capacitor.mjs && npx cap sync android",
     "cap:open": "npx cap open android"
   },
   "dependencies": {

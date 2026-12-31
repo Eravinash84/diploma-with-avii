@@ -4,7 +4,9 @@
   "webDir": "dist",
   "server": {
     "androidScheme": "https",
-    "cleartext": true
+    "cleartext": true,
+    "errorPath": "offline.html",
+    "url": "https://diploma-with-avii.onrender.com"
   },
   "android": {
     "allowMixedContent": true

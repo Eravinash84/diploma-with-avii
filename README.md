@@ -75,12 +75,14 @@ A complete Capacitor Android project is already generated inside `client/android
 - Custom App Icon & Splash Screen generated from `client/public/logo.jpg`
 - Native UPI (`upi://`) & PDF download support configured in `AndroidManifest.xml` and `MainActivity.java`
 
-### How to Build the `.apk` File:
-First, host your backend API on HTTPS (e.g. Render, Railway, or VPS) and set `VITE_API_BASE_URL=https://your-backend-domain.com` inside `client/.env.production`.
+### How to Build the `.apk` File (Live Auto-Update Mode):
+The Android app is configured to load your live hosted website directly (`server.url` via `client/scripts/configure-capacitor.mjs`), with a branded offline fallback screen (`client/public/offline.html`). That means once installed, **content and UI updates on Render appear automatically in the app without re-downloading the APK!**
+
+First, deploy your app on Render (or any HTTPS host) to get your live URL (e.g., `https://diploma-with-avii.onrender.com`).
 
 #### Option A: Cloud Build via GitHub Actions (No Android Studio Needed!)
 1. Push this repository to GitHub.
-2. Open the **Actions** tab → **Build Android APK (Diploma with Avii)** → **Run workflow** (enter your hosted backend URL).
+2. Open the **Actions** tab → **Build Android APK (Diploma with Avii)** → **Run workflow** (enter your live Render URL in `live_app_url`).
 3. Download `diploma-with-avii-debug-apk` directly from the workflow artifacts!
 
 #### Option B: Local Build via Android Studio

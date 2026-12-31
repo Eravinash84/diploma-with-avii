@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Diploma with Avii — Connecting</title>
+    <style>
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        font-family: system-ui, -apple-system, sans-serif;
+        background: linear-gradient(145deg, #012661 0%, #0f172a 100%);
+        color: #ffffff;
+        text-align: center;
+      }
+      .card {
+        width: 100%;
+        max-width: 380px;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 24px;
+        padding: 28px 22px;
+        backdrop-filter: blur(12px);
+      }
+      img {
+        width: 96px;
+        height: 96px;
+        border-radius: 22px;
+        object-fit: cover;
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      }
+      h1 {
+        margin: 16px 0 8px;
+        font-size: 20px;
+        font-weight: 800;
+      }
+      p {
+        margin: 0 0 18px;
+        font-size: 13px;
+        line-height: 1.6;
+        color: #cbd5e1;
+      }
+      .btn {
+        display: inline-block;
+        width: 100%;
+        border: 0;
+        border-radius: 14px;
+        padding: 13px 18px;
+        font-size: 14px;
+        font-weight: 800;
+        color: #0f172a;
+        background: #fbbf24;
+        cursor: pointer;
+        text-decoration: none;
+      }
+      .hint {
+        margin-top: 12px;
+        font-size: 11px;
+        color: #94a3b8;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <img src="/logo.jpg" alt="Diploma with Avii" />
+      <h1>Server Connect Ho Raha Hai...</h1>
+      <p>
+        Internet connection check karein, ya agar free server sleep mode se wake up ho raha hai to
+        20–30 second wait karke Retry karein.
+      </p>
+      <button class="btn" id="retryBtn" type="button">Retry Now</button>
+      <div class="hint" id="timerText">Auto-retrying in 6s...</div>
+    </div>
+
+    <script>
+      var TARGET_URL = '__LIVE_APP_URL__';
+      function retryNow() {
+        if (TARGET_URL && TARGET_URL.indexOf('http') === 0) {
+          window.location.replace(TARGET_URL);
+        } else {
+          window.location.reload();
+        }
+      }
+      document.getElementById('retryBtn').addEventListener('click', retryNow);
+      var left = 6;
+      setInterval(function () {
+        left -= 1;
+        if (left <= 0) {
+          retryNow();
+          left = 6;
+        }
+        document.getElementById('timerText').textContent = 'Auto-retrying in ' + left + 's...';
+      }, 1000);
+    </script>
+  </body>
+</html>

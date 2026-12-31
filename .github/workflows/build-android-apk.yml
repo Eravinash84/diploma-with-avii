@@ -3,8 +3,8 @@ name: Build Android APK (Diploma with Avii)
 on:
   workflow_dispatch:
     inputs:
-      api_base_url:
-        description: 'Hosted Backend API URL (e.g. https://diploma-with-avii.onrender.com)'
+      live_app_url:
+        description: 'Live Render URL loaded inside the app (e.g. https://diploma-with-avii.onrender.com)'
         required: false
         default: ''
   push:
@@ -32,14 +32,13 @@ jobs:
           distribution: 'temurin'
           java-version: '21'
 
-      - name: Install client dependencies & build web bundle
+      - name: Install client dependencies, build & sync live URL config
         working-directory: client
         env:
-          VITE_API_BASE_URL: ${{ github.event.inputs.api_base_url || vars.VITE_API_BASE_URL || '' }}
+          CAP_SERVER_URL: ${{ github.event.inputs.live_app_url || vars.LIVE_APP_URL || 'https://diploma-with-avii.onrender.com' }}
         run: |
           npm ci
-          npm run build
-          npx cap sync android
+          npm run cap:sync
 
       - name: Accept Android SDK licenses
         run: |
