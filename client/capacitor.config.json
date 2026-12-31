@@ -1,0 +1,12 @@
+{
+  "appId": "in.diplomawithavii.app",
+  "appName": "Diploma with Avii",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https",
+    "cleartext": true
+  },
+  "android": {
+    "allowMixedContent": true
+  }
+}

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Diploma with Avii</string>
+    <string name="title_activity_main">Diploma with Avii</string>
+    <string name="package_name">in.diplomawithavii.app</string>
+    <string name="custom_url_scheme">in.diplomawithavii.app</string>
+</resources>
